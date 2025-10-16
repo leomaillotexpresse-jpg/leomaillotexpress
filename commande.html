@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Commander - Maillot Express</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --color-dark: #0D0D0D;
+            --color-gold: #FFD700;
+            --color-white: #FFFFFF;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--color-dark);
+            color: var(--color-white);
+            line-height: 1.6;
+            padding-top: 80px;
+        }
+
+        /* Header styles (même que précédemment) */
+        header {
+            background-color: rgba(13, 13, 13, 0.95);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            color: var(--color-gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--color-white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-gold);
+        }
+
+        /* Formulaire de commande */
+        .order-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: #111;
+            border-radius: 12px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .form-title {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--color-gold);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--color-gold);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.8rem;
+            background-color: var(--color-dark);
+            border: 1px solid #333;
+            border-radius: 4px;
+            color: var(--color-white);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--color-gold);
+            outline: none;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 1rem;
+            background-color: var(--color-gold);
+            color: var(--color-dark);
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit:hover {
+            background-color: #e6c200;
+            transform: translateY(-2px);
+        }
+
+        /* Message de confirmation */
+        .confirmation {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: #111;
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .confirmation i {
+            font-size: 3rem;
+            color: var(--color-gold);
+            margin-bottom: 1rem;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .order-container {
+                margin: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="nav-container">
+            <div class="logo">Maillot Express</div>
+            <div class="nav-links">
+                <a href="index.html">Accueil</a>
+                <a href="catalogue.html">Catalogue</a>
+                <a href="commande.html">Commander</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="order-container">
+        <h1 class="form-title">Passer votre commande</h1>
+        <form id="orderForm" onsubmit="return sendToWhatsApp(event)">
+            <div class="form-group">
+                <label for="name">Nom complet</label>
+                <input type="text" id="name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Numéro de téléphone (WhatsApp)</label>
+                <input type="tel" id="phone" required>
+            </div>
+
+            <div class="form-group">
+                <label for="address">Adresse de livraison</label>
+                <textarea id="address" rows="3" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="city">Ville / Commune</label>
+                <input type="text" id="city" required>
+            </div>
+
+            <div class="form-group">
+                <label for="model">Modèle choisi</label>
+                <select id="model" required>
+                    <option value="">Choisir un maillot</option>
+                    <option value="PSG 2023-24 Domicile (45.000 FC)">PSG 2023-24 Domicile (45.000 FC)</option>
+                    <option value="Real Madrid 2023-24 Home (42.000 FC)">Real Madrid 2023-24 Home (42.000 FC)</option>
+                    <option value="FC Barcelone 2023-24 (43.000 FC)">FC Barcelone 2023-24 (43.000 FC)</option>
+                    <option value="Man City 2023-24 Home (44.000 FC)">Man City 2023-24 Home (44.000 FC)</option>
+                    <option value="Arsenal 2023-24 Home (41.000 FC)">Arsenal 2023-24 Home (41.000 FC)</option>
+                    <option value="Inter Milan 2023-24 (42.000 FC)">Inter Milan 2023-24 (42.000 FC)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="size">Taille</label>
+                <select id="size" required>
+                    <option value="">Choisir une taille</option>
+                    <option value="S">S</option>
+                    <option value="M">M</option>
+                    <option value="L">L</option>
+                    <option value="XL">XL</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="quantity">Quantité</label>
+                <input type="number" id="quantity" min="1" value="1" required>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Message (optionnel)</label>
+                <textarea id="message" rows="3" placeholder="Ex: Ajouter un nom derrière le maillot"></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit">Commander via WhatsApp</button>
+        </form>
+    </main>
+
+    <div id="confirmation" class="confirmation">
+        <i class="fas fa-check-circle"></i>
+        <h2>Merci !</h2>
+        <p>Votre commande a bien été enregistrée.<br>Nous vous contacterons très vite pour la livraison.</p>
+    </div>
+
+    <script>
+        // Récupérer le modèle depuis l'URL si disponible
+        window.addEventListener('load', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('product');
+            if (productId) {
+                // Trouver l'option correspondante dans le select
+                const select = document.getElementById('model');
+                for(let option of select.options) {
+                    if(option.value.toLowerCase().includes(productId.split('-')[0])) {
+                        option.selected = true;
+                        break;
+                    }
+                }
+            }
+        });
+
+        function sendToWhatsApp(e) {
+            e.preventDefault();
+            
+            // Récupérer toutes les valeurs
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const address = document.getElementById('address').value;
+            const city = document.getElementById('city').value;
+            const model = document.getElementById('model').value;
+            const size = document.getElementById('size').value;
+            const quantity = document.getElementById('quantity').value;
+            const message = document.getElementById('message').value;
+
+            // Créer le message pour WhatsApp
+            let whatsappMessage = `🛒 *Nouvelle Commande Maillot Express*\n\n`;
+            whatsappMessage += `👤 *Nom:* ${name}\n`;
+            whatsappMessage += `📱 *Téléphone:* ${phone}\n`;
+            whatsappMessage += `📍 *Adresse:* ${address}\n`;
+            whatsappMessage += `🏙️ *Ville/Commune:* ${city}\n\n`;
+            whatsappMessage += `👕 *Commande:*\n`;
+            whatsappMessage += `- Maillot: ${model}\n`;
+            whatsappMessage += `- Taille: ${size}\n`;
+            whatsappMessage += `- Quantité: ${quantity}\n`;
+            if(message) {
+                whatsappMessage += `\n✍️ *Message:* ${message}\n`;
+            }
+
+            // Encoder le message pour l'URL
+            const encodedMessage = encodeURIComponent(whatsappMessage);
+            
+            // Rediriger vers WhatsApp
+            window.location.href = `https://wa.me/243819082781?text=${encodedMessage}`;
+            
+            return false;
+        }
+    </script>
+</body>
+</html>

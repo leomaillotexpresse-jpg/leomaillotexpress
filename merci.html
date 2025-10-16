@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merci de votre commande ! - Maillot Express</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --color-dark: #0D0D0D;
+            --color-gold: #FFD700;
+            --color-white: #FFFFFF;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--color-dark);
+            color: var(--color-white);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .thank-you-container {
+            text-align: center;
+            max-width: 600px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .success-icon {
+            font-size: 5rem;
+            color: var(--color-gold);
+            margin-bottom: 2rem;
+            animation: pulse 2s infinite;
+        }
+
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--color-gold);
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .message {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: #ddd;
+        }
+
+        .next-steps {
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+
+        .next-steps h2 {
+            color: var(--color-gold);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .steps-list {
+            text-align: left;
+            list-style: none;
+        }
+
+        .steps-list li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .steps-list i {
+            color: var(--color-gold);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background-color: var(--color-gold);
+            color: var(--color-dark);
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            margin: 0.5rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .whatsapp-btn {
+            background-color: #25D366;
+            color: white;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .message {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="thank-you-container">
+        <i class="fas fa-check-circle success-icon"></i>
+        <h1>Merci pour votre commande !</h1>
+        <p class="message">
+            Votre commande a été enregistrée avec succès. Nous vous contacterons très prochainement 
+            pour confirmer les détails de la livraison.
+        </p>
+
+        <div class="next-steps">
+            <h2>Prochaines étapes</h2>
+            <ul class="steps-list">
+                <li>
+                    <i class="fas fa-envelope"></i>
+                    <span>Vous recevrez un email de confirmation dans quelques minutes</span>
+                </li>
+                <li>
+                    <i class="fas fa-phone"></i>
+                    <span>Notre équipe vous appellera pour confirmer la commande</span>
+                </li>
+                <li>
+                    <i class="fas fa-truck"></i>
+                    <span>Livraison rapide après confirmation</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="buttons">
+            <a href="catalogue.html" class="btn">Continuer mes achats</a>
+            <a href="https://wa.me/243819082781" class="btn whatsapp-btn">
+                <i class="fab fa-whatsapp"></i> Nous contacter
+            </a>
+        </div>
+    </div>
+</body>
+</html>
